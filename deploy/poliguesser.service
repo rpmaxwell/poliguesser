@@ -9,7 +9,7 @@ Group=poliguesser
 WorkingDirectory=/var/www/poliguesser
 EnvironmentFile=/etc/poliguesser/env
 Environment=UV_CACHE_DIR=/var/poliguesser/.cache/uv
-ExecStart=/root/.local/bin/uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
+ExecStart=/usr/local/bin/uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
 Restart=on-failure
 RestartSec=5
 

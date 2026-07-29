@@ -15,6 +15,9 @@ apt-get install -y -q python3 python3-pip curl nodejs npm
 # uv
 curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
+# Copy to a location on every user's PATH: the systemd unit runs as the
+# unprivileged `poliguesser` user, which can't traverse into /root/.local/bin.
+install -m 755 "$HOME/.local/bin/uv" /usr/local/bin/uv
 
 # mapshaper (needed by seed_territories.py to read the NE shapefile)
 npm install -g mapshaper
@@ -46,9 +49,6 @@ chown $SERVICE_USER:$SERVICE_USER $DB_DIR/poliguesser.db
 
 # ── systemd service ──────────────────────────────────────────────────────────
 cp $REPO/deploy/poliguesser.service /etc/systemd/system/poliguesser.service
-# Point ExecStart to the actual uv binary location
-UV_BIN=$(which uv)
-sed -i "s|/root/.local/bin/uv|$UV_BIN|" /etc/systemd/system/poliguesser.service
 
 systemctl daemon-reload
 systemctl enable poliguesser
